@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* 这是 CSS 部分，负责美化 */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #5e1e13 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 350px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- 这是 HTML 部分，负责结构 -->
+    <div class="container">
+        <h1>🧮 小明计算器</h1>
+        
+        <div class="input-group">
+            <label>消费金额 (元)</label>
+            <input type="number" id="amount" placeholder="请输入账单金额">
+        </div>
+
+        <div class="input-group">
+            <label>服务满意度</label>
+            <select id="rate">
+                <option value="0.10">一般 (10%)</option>
+                <option value="0.15" selected>满意 (15%)</option>
+                <option value="0.20">极好 (20%)</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>分摊人数</label>
+            <input type="number" id="people" value="1" min="1">
+        </div>
+
+        <button id="calcBtn">计算一下</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // 这是 JavaScript 部分，负责交互逻辑
+        document.getElementById('calcBtn').onclick = function() {
+            // 1. 从输入框获取用户输入的数据
+            const amount = parseFloat(document.getElementById('amount').value);
+            const rate = parseFloat(document.getElementById('rate').value);
+            const people = parseInt(document.getElementById('people').value);
+
+            // 2. 简单的校验
+            if (isNaN(amount) || amount <= 0) {
+                alert("请输入正确的消费金额！");
+                return;
+            }
+
+            // 3. 计算小费和总价
+            const tip = amount * rate;
+            const total = amount + tip;
+            const perPerson = total / people;
+
+            // 4. 把结果显示到页面上
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                小费: <strong>${tip.toFixed(2)} 元</strong><br>
+                总价: <strong>${total.toFixed(2)} 元</strong><br>
+                人均: <strong>${perPerson.toFixed(2)} 元/人</strong>
+            `;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
